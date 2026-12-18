@@ -114,6 +114,31 @@
   .warn.show{display:block}
   .cta-btn{display:block;width:100%;margin-top:18px;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:16px;font-size:1.12rem;font-weight:800;cursor:pointer;min-height:54px}
   .cta-btn:hover{background:var(--accent-dark)}
+  .cta-btn:disabled{opacity:.45;cursor:not-allowed}
+  .cta-btn:disabled:hover{background:var(--accent)}
+  .field-note{font-size:.8rem;color:var(--muted);margin-top:5px;font-weight:500}
+  .scenarios{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .scenario{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:14px}
+  .scenario.best{border-color:var(--accent);background:var(--accent-soft)}
+  .scenario h3{margin:0;font-size:1rem;font-weight:800}
+  .scenario .scen-sub{margin:2px 0 10px;font-size:.78rem;color:var(--muted);font-weight:600;line-height:1.4}
+  .scenario .scen-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.86rem;padding:5px 0;border-top:1px solid var(--line)}
+  .scenario .scen-row span{color:var(--muted);font-weight:600}
+  .scenario .scen-row strong{font-weight:900;white-space:nowrap}
+  .scenario .scen-best{display:none;margin-top:9px;font-size:.78rem;font-weight:800;color:var(--accent-dark)}
+  .scenario .scen-best.show{display:block}
+  .scenario .scen-best.alt{color:var(--navy2)}
+  @media (prefers-color-scheme: dark){.scenario .scen-best.alt{color:#7fc4ff}}
+  .scenario.hidden{display:none}
+  .scen-hint{display:none;border:1.5px dashed var(--line);border-radius:12px;padding:14px;color:var(--muted);font-weight:600;font-size:.92rem;text-align:center}
+  .scen-hint.show{display:flex;align-items:center;justify-content:center}
+  @media(max-width:420px){.scenario{padding:11px}.scenario .scen-row{font-size:.8rem}}
+  .privacy-link{font-size:.88rem;margin:10px 2px 0;color:var(--muted)}
+  .privacy-link a{color:var(--accent-dark);font-weight:700}
+  .privacy{max-width:820px}
+  .privacy h3{margin:22px 0 6px;font-size:1.05rem;font-weight:800}
+  .privacy p{margin:0;color:var(--muted)}
+  .privacy ul{margin:0;padding-inline-start:20px;color:var(--muted);display:grid;gap:5px}
   .fineprint{font-size:.8rem;color:var(--muted);margin-top:12px;text-align:center}
 
   /* ---------- sections ---------- */
@@ -220,7 +245,7 @@
   <div class="wrap hero-grid">
     <div>
       <h1>המשכנתא שלכם אולי יקרה מדי. <span class="hl">בדקו כמה אפשר לחסוך.</span></h1>
-      <p class="lead">הריביות והתנאים בשוק משתנים, והמשכנתא שלקחתם לפני כמה שנים לא בהכרח מתאימה להיום. הזינו את נתוני המשכנתא וקבלו הערכת חיסכון מיידית — בלי התחייבות ובלי טלפונים מיותרים.</p>
+      <p class="lead">הריביות והתנאים בשוק משתנים, והמשכנתא שלקחתם לפני כמה שנים לא בהכרח מתאימה להיום. הזינו את נתוני המשכנתא וקבלו הערכת חיסכון מיידית — בלי התחייבות. שיחה אחת מיועץ משכנתאות אחד.</p>
       <ul class="points">
         <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#2fe0a8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>חישוב מיידי: חיסכון חודשי, חיסכון כולל ונקודת איזון</li>
         <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#2fe0a8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>כולל עלויות מיחזור ועמלת פירעון מוקדם בחשבון</li>
@@ -236,8 +261,8 @@
       <div class="field">
         <label for="balanceRange">יתרת המשכנתא היום <span class="val" id="balanceVal"></span></label>
         <div class="slider-row">
-          <input type="range" id="balanceRange" min="150000" max="3000000" step="1000" value="900000" aria-label="יתרת המשכנתא בשקלים">
-          <input class="num" type="number" id="balanceNum" min="0" step="1000" value="900000" aria-label="יתרת המשכנתא — הקלדה">
+          <input type="range" id="balanceRange" autocomplete="off" min="150000" max="3000000" step="1000" value="900000" aria-label="יתרת המשכנתא בשקלים">
+          <input class="num" type="number" id="balanceNum" autocomplete="off" min="0" step="1000" value="900000" aria-label="יתרת המשכנתא — הקלדה">
         </div>
         <div class="range-ends"><span>₪150,000</span><span>₪3,000,000</span></div>
       </div>
@@ -246,16 +271,17 @@
         <div class="field">
           <label for="curRateRange">ריבית נוכחית (שנתית) <span class="val" id="curRateVal"></span></label>
           <div class="slider-row">
-            <input type="range" id="curRateRange" min="2" max="9" step="0.01" value="5.6" aria-label="ריבית נוכחית באחוזים">
-            <input class="num" type="number" id="curRateNum" min="0" max="15" step="0.01" value="5.6" aria-label="ריבית נוכחית — הקלדה">
+            <input type="range" id="curRateRange" autocomplete="off" min="2" max="9" step="0.01" value="5.6" aria-label="ריבית נוכחית באחוזים">
+            <input class="num" type="number" id="curRateNum" autocomplete="off" min="0" max="15" step="0.01" value="5.6" aria-label="ריבית נוכחית — הקלדה">
           </div>
         </div>
         <div class="field">
           <label for="newRateRange">ריבית משוערת חדשה <span class="val" id="newRateVal"></span></label>
           <div class="slider-row">
-            <input type="range" id="newRateRange" min="2" max="9" step="0.01" value="4.4" aria-label="ריבית חדשה משוערת באחוזים">
-            <input class="num" type="number" id="newRateNum" min="0" max="15" step="0.01" value="4.4" aria-label="ריבית חדשה — הקלדה">
+            <input type="range" id="newRateRange" autocomplete="off" min="2" max="9" step="0.01" value="4.4" aria-label="ריבית חדשה משוערת באחוזים">
+            <input class="num" type="number" id="newRateNum" autocomplete="off" min="0" max="15" step="0.01" value="4.4" aria-label="ריבית חדשה — הקלדה">
           </div>
+          <div class="field-note">הערכה בלבד – הריבית בפועל נקבעת מול הבנק</div>
         </div>
       </div>
 
@@ -263,16 +289,17 @@
         <div class="field">
           <label for="yearsRange">שנים שנותרו <span class="val" id="yearsVal"></span></label>
           <div class="slider-row">
-            <input type="range" id="yearsRange" min="3" max="30" step="1" value="18" aria-label="שנים שנותרו למשכנתא">
-            <input class="num" type="number" id="yearsNum" min="1" max="35" step="1" value="18" aria-label="שנים שנותרו — הקלדה">
+            <input type="range" id="yearsRange" autocomplete="off" min="3" max="30" step="1" value="18" aria-label="שנים שנותרו למשכנתא">
+            <input class="num" type="number" id="yearsNum" autocomplete="off" min="1" max="35" step="1" value="18" aria-label="שנים שנותרו — הקלדה">
           </div>
         </div>
         <div class="field">
           <label for="newYearsRange">תקופה חדשה (שנים) <span class="val" id="newYearsVal"></span></label>
           <div class="slider-row">
-            <input type="range" id="newYearsRange" min="3" max="30" step="1" value="18" aria-label="תקופת המשכנתא החדשה בשנים">
-            <input class="num" type="number" id="newYearsNum" min="1" max="35" step="1" value="18" aria-label="תקופה חדשה — הקלדה">
+            <input type="range" id="newYearsRange" autocomplete="off" min="3" max="30" step="1" value="18" aria-label="תקופת המשכנתא החדשה בשנים">
+            <input class="num" type="number" id="newYearsNum" autocomplete="off" min="1" max="35" step="1" value="18" aria-label="תקופה חדשה — הקלדה">
           </div>
+          <div class="field-note">ברירת מחדל: כמו השנים שנותרו, עד שתשנו ידנית</div>
         </div>
       </div>
 
@@ -281,12 +308,12 @@
         <div class="two" style="padding-top:10px">
           <div class="field">
             <label for="feesNum">עלויות מיחזור (₪)</label>
-            <input class="num" style="width:100%" type="number" id="feesNum" min="0" step="500" value="6000">
+            <input class="num" style="width:100%" type="number" id="feesNum" autocomplete="off" min="0" step="500" value="6000">
             <div class="range-ends"><span>שמאות, פתיחת תיק, רישום</span></div>
           </div>
           <div class="field">
             <label for="penaltyNum">עמלת פירעון מוקדם (₪)</label>
-            <input class="num" style="width:100%" type="number" id="penaltyNum" min="0" step="1000" value="0">
+            <input class="num" style="width:100%" type="number" id="penaltyNum" autocomplete="off" min="0" step="1000" value="0">
             <div class="range-ends"><span>אם ידועה לכם מהבנק</span></div>
           </div>
         </div>
@@ -310,6 +337,25 @@
             <div class="bar-head"><span>החזר חודשי אחרי מיחזור</span><span id="newPay"></span></div>
             <div class="bar-track"><div class="bar-fill new" id="newBar"></div></div>
           </div>
+        </div>
+        <div class="scenarios" aria-label="השוואת תרחישי מיחזור">
+          <div class="scenario" id="scenarioSame">
+            <h3>אותה תקופה</h3>
+            <p class="scen-sub" id="sameTermLabel"></p>
+            <div class="scen-row"><span>החזר חודשי</span><strong id="samePay"></strong></div>
+            <div class="scen-row"><span>חיסכון חודשי</span><strong id="sameMonthlySave"></strong></div>
+            <div class="scen-row"><span>חיסכון כולל נטו*</span><strong id="sameTotalSave"></strong></div>
+            <div class="scen-best" id="sameBadge"></div>
+          </div>
+          <div class="scenario" id="scenarioChosen">
+            <h3 id="chosenTermTitle">הארכת תקופה</h3>
+            <p class="scen-sub" id="chosenTermLabel"></p>
+            <div class="scen-row"><span>החזר חודשי</span><strong id="chosenPay"></strong></div>
+            <div class="scen-row"><span>חיסכון חודשי</span><strong id="chosenMonthlySave"></strong></div>
+            <div class="scen-row"><span>חיסכון כולל נטו*</span><strong id="chosenTotalSave"></strong></div>
+            <div class="scen-best" id="chosenBadge"></div>
+          </div>
+          <div class="scen-hint" id="scenarioHint">רוצים החזר חודשי נמוך יותר? שנו את התקופה החדשה</div>
         </div>
         <div class="stats">
           <div class="stat"><div class="n" id="totalSave"></div><div class="t">חיסכון כולל נטו*</div></div>
@@ -336,8 +382,8 @@
       </div>
       <div class="step">
         <div class="num-badge">2</div>
-        <h3>עונים על 4 שאלות קצרות</h3>
-        <p>מתי נלקחה המשכנתא, הכנסת משק הבית ותוכניות למכירה. כך מסננים מקרים שבהם מיחזור לא באמת משתלם.</p>
+        <h3>עונים על 3 שאלות קצרות</h3>
+        <p>מתי נלקחה המשכנתא, האם חל שינוי במצבכם ותוכניות למכירה. כך מסננים מקרים שבהם מיחזור לא באמת משתלם.</p>
       </div>
       <div class="step">
         <div class="num-badge">3</div>
@@ -365,7 +411,7 @@
   <div class="wrap lead-grid">
     <div>
       <h2>בדיקת התאמה קצרה</h2>
-      <p class="intro">ארבע שאלות, פחות מדקה. בסוף ניצור עבורכם סיכום מסודר עם תוצאות המחשבון — מוכן להעברה ליועץ משכנתאות שיבדוק את התנאים האמיתיים מול הבנקים.</p>
+      <p class="intro">שלוש שאלות, פחות מדקה. בסוף ניצור עבורכם סיכום מסודר עם תוצאות המחשבון — מוכן להעברה ליועץ משכנתאות שיבדוק את התנאים האמיתיים מול הבנקים.</p>
       <ul class="points" style="margin:0">
         <li style="color:var(--ink)"><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#07855c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>הסיכום כולל את החיסכון המשוער מהמחשבון שלכם</li>
         <li style="color:var(--ink)"><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#07855c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>הסיכום נשלח ל״מיחזור חכם״ ישירות מהדף, בלחיצה אחת — בלי לפתוח אפליקציית מייל</li>
@@ -468,10 +514,43 @@
   </div>
 </section>
 
+<section class="block" id="privacy" style="padding-top:0">
+  <div class="wrap privacy">
+    <h2>מדיניות פרטיות</h2>
+    <p class="intro">בשפה פשוטה: איזה מידע נאסף כאן, למה, ולמי הוא עובר.</p>
+
+    <h3>מי אחראי על המידע</h3>
+    <p>מיחזור חכם, <a href="mailto:mihzur-hacham@proton.me" dir="ltr" style="color:inherit;font-weight:700;white-space:nowrap">mihzur-hacham@proton.me</a></p>
+
+    <h3>איזה מידע נאסף</h3>
+    <ul>
+      <li>שם, טלפון ועיר מגורים, כפי שמילאתם בטופס</li>
+      <li>נתוני המשכנתא שהזנתם במחשבון ותוצאות החישוב</li>
+      <li>תשובותיכם לשאלון הסינון</li>
+    </ul>
+
+    <h3>מטרת השימוש</h3>
+    <p>בדיקת כדאיות מיחזור המשכנתא שלכם, והעברת הפרטים ליועץ משכנתאות אחד שיוכל לבדוק עבורכם תנאים בפועל וליצור קשר בנושא.</p>
+
+    <h3>גילוי נאות</h3>
+    <p>היועץ משלם תמורת ההפניה אליו. התשלום אינו משפיע על תוצאות המחשבון, והבדיקה עבורכם אינה כרוכה בתשלום מצדכם בשלב זה.</p>
+
+    <h3>למי המידע מועבר</h3>
+    <p>המידע לא נמכר ולא מועבר לגורם נוסף מעבר ליועץ אחד, ורק לאחר שסימנתם את תיבת ההסכמה בטופס.</p>
+    <p>הפרטים מועברים דרך שירות FormSubmit, השומר עותק עד 30 יום.</p>
+
+    <h3>תקופת שמירה</h3>
+    <p>המידע נשמר 6 חודשים, ולאחר מכן נמחק.</p>
+
+    <h3>הזכויות שלכם</h3>
+    <p>אתם רשאים לעיין במידע שנשמר עליכם, לבקש לתקן אותו או למחוק אותו — בפנייה למייל: <a href="mailto:mihzur-hacham@proton.me" dir="ltr" style="color:inherit;font-weight:700;white-space:nowrap">mihzur-hacham@proton.me</a>.</p>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="brandline">מיחזור חכם</div>
-    <div>לפניות: <a href="mailto:mihzur-hacham@muse.ai" dir="ltr" style="color:inherit;font-weight:700">mihzur-hacham@muse.ai</a></div>
+    <div>לפניות: <a href="mailto:mihzur-hacham@proton.me" dir="ltr" style="color:inherit;font-weight:700">mihzur-hacham@proton.me</a> · <a href="#privacy" style="color:inherit;font-weight:700">מדיניות פרטיות</a></div>
     <div>המידע באתר הוא הערכה כללית בלבד ואינו מהווה ייעוץ פיננסי, ייעוץ משכנתאות או הצעת מימון. תנאי המשכנתא בפועל נקבעים על ידי הבנק המממן בהתאם לנתוני הלווה, הנכס ותנאי השוק במועד הבקשה. מומלץ לקבל הצעות מחייבות בכתב ולהשוות ביניהן לפני כל החלטה.</div>
   </div>
 </footer>
@@ -479,7 +558,7 @@
 <script>
 (function(){
   "use strict";
-  var BRAND_EMAIL = "mihzur-hacham@muse.ai";
+  var BRAND_EMAIL = "mihzur-hacham@proton.me";
   /* Free no-signup form backend: submissions are emailed to the brand inbox
      directly from the page, so visitors never need a mail app. The first
      submission to a new address triggers a one-time activation email to that
@@ -554,11 +633,28 @@
     {key:"newYears", range:"newYearsRange", num:"newYearsNum", val:"newYearsVal",
      min:1, max:40, step:1, decimals:0, format:function(v){return v + " שנים";}}
   ];
-  var state = {fees:6000, penalty:0};
-  fields.forEach(function(f){
-    var v = parseFloat($(f.num).value);
-    state[f.key] = isNaN(v) ? f.min : clamp(v, f.min, f.max);
-  });
+  /* Defaults live here, in state — never read back from the DOM at load.
+     Browsers restore form values on reload / back-forward (bfcache), and
+     that restoration can land after this script runs, leaving a field or
+     slider showing a restored value while the calculation uses another.
+     So: state starts from these defaults, every control is painted from
+     state, and the paint is repeated on pageshow/load to overwrite any
+     restored DOM values. Typing and dragging write to state first, then
+     repaint from state, so field, slider, label and result always agree. */
+  var DEFAULTS = {balance:900000, curRate:5.6, newRate:4.4,
+                  years:18, newYears:18, fees:6000, penalty:0};
+  var state = {};
+  Object.keys(DEFAULTS).forEach(function(k){ state[k] = DEFAULTS[k]; });
+  /* "תקופה חדשה" follows "שנים שנותרו" until the user sets it manually. */
+  var newYearsManual = false;
+  var newYearsField = fields[4];
+
+  function paintField(f, source){
+    var range = $(f.range);
+    range.value = clamp(state[f.key], parseFloat(range.min), parseFloat(range.max));
+    if(source !== "num") $(f.num).value = trimNum(state[f.key]);
+    $(f.val).textContent = f.format(state[f.key]);
+  }
 
   /* Write one value into state and repaint every control from state.
      `source` is the control the user is touching: while typing we do not
@@ -568,10 +664,23 @@
     var v = clamp(raw, f.min, f.max);
     v = parseFloat((Math.round(v / f.step) * f.step).toFixed(f.decimals));
     state[f.key] = v;
-    var range = $(f.range);
-    range.value = clamp(v, parseFloat(range.min), parseFloat(range.max));
-    if(source !== "num") $(f.num).value = trimNum(v);
-    $(f.val).textContent = f.format(v);
+    if(f.key === "newYears" && (source === "range" || source === "num")){
+      newYearsManual = true;
+    }
+    paintField(f, source);
+    if(f.key === "years" && !newYearsManual){
+      state.newYears = clamp(v, newYearsField.min, newYearsField.max);
+      paintField(newYearsField, "follow");
+    }
+    compute();
+  }
+
+  /* Repaint everything from state (initial load, reload, bfcache restore).
+     Deliberately does not read any DOM value into state. */
+  function syncAllFromState(){
+    fields.forEach(function(f){ paintField(f, "sync"); });
+    $("feesNum").value = trimNum(state.fees);
+    $("penaltyNum").value = trimNum(state.penalty);
     compute();
   }
 
@@ -593,17 +702,44 @@
     var fees = state.fees, penalty = state.penalty;
 
     var oldPay = pmt(balance, curRate, years);
+    var totalOld = oldPay * years * 12;
+    var upfront = fees + penalty;
+    /* The big monthly-saving number and the bars always reflect the
+       "תקופה חדשה" field exactly as entered. */
     var newPay = pmt(balance, newRate, newYears);
     var monthlySave = oldPay - newPay;
-    var totalOld = oldPay * years * 12;
-    var totalNew = newPay * newYears * 12;
-    var totalSave = totalOld - totalNew - fees - penalty;
-    var upfront = fees + penalty;
-    var breakeven = (monthlySave > 0 && totalSave > 0) ? Math.ceil(upfront / monthlySave) : null;
+    var totalSave = totalOld - newPay * newYears * 12 - upfront;
+    /* Scenario A ("אותה תקופה"): always the years remaining.
+       Scenario B: if the user manually set "תקופה חדשה" to a value
+       different from the years remaining, that chosen term (extension or
+       shortening). Otherwise an automatic extension of 5 years beyond
+       the years remaining, capped at 30 — so the two cards never show
+       identical numbers. When 30+ years remain and no different term was
+       chosen, there is nothing to extend to and scenario B is hidden. */
+    var samePay = pmt(balance, newRate, years);
+    var sameMonthlySave = oldPay - samePay;
+    var sameTotalSave = totalOld - samePay * years * 12 - upfront;
+    var chosenDistinct = newYearsManual && newYears !== years;
+    var secondVisible = chosenDistinct || years < 30;
+    var secondYears = chosenDistinct ? newYears : Math.min(years + 5, 30);
+    var secondTitle = secondYears < years ? "קיצור תקופה" : "הארכת תקופה";
+    var secondPay = pmt(balance, newRate, secondYears);
+    var secondMonthlySave = oldPay - secondPay;
+    var secondTotalSave = totalOld - secondPay * secondYears * 12 - upfront;
+    var bestTotalSave = secondVisible
+      ? Math.max(sameTotalSave, secondTotalSave) : sameTotalSave;
+    var bestMonthlySave = (secondVisible && secondTotalSave > sameTotalSave)
+      ? secondMonthlySave : sameMonthlySave;
+    var breakeven = (bestMonthlySave > 0 && bestTotalSave > 0)
+      ? Math.ceil(upfront / bestMonthlySave) : null;
 
     calc = {balance:balance, curRate:curRate, newRate:newRate, years:years, newYears:newYears,
             fees:fees, penalty:penalty, oldPay:oldPay, newPay:newPay,
-            monthlySave:monthlySave, totalSave:totalSave, breakeven:breakeven};
+            monthlySave:monthlySave, totalSave:totalSave, breakeven:breakeven,
+            samePay:samePay, sameMonthlySave:sameMonthlySave, sameTotalSave:sameTotalSave,
+            secondVisible:secondVisible, secondYears:secondYears, secondTitle:secondTitle,
+            secondPay:secondPay, secondMonthlySave:secondMonthlySave,
+            secondTotalSave:secondTotalSave, bestTotalSave:bestTotalSave};
 
     fields.forEach(function(f){
       $(f.val).textContent = f.format(state[f.key]);
@@ -621,25 +757,80 @@
     $("totalSave").textContent = fmt(totalSave);
     $("breakeven").textContent = breakeven === null ? "לא מתכסה" : (breakeven <= 1 ? "מיד" : breakeven + " חודשים");
     var diff = curRate - newRate;
-    $("rateDiff").textContent = (diff > 0 ? "−" : diff < 0 ? "+" : "") + trimNum(Math.abs(diff)) + "%";
+    $("rateDiff").textContent = (diff < 0 ? "−" : "") + trimNum(Math.abs(diff)) + "%";
 
     $("termWarn").classList.toggle("show", newYears > years && monthlySave > 0);
 
+    /* Scenario cards, both computed from the same state. */
+    var sameIsBestTotal = !secondVisible || sameTotalSave >= secondTotalSave;
+    $("sameTermLabel").textContent =
+      "תקופה חדשה = " + years + " שנים";
+    $("samePay").textContent = fmt(samePay);
+    $("sameMonthlySave").textContent = fmt(sameMonthlySave);
+    $("sameTotalSave").textContent = fmt(sameTotalSave);
+    $("scenarioChosen").classList.toggle("hidden", !secondVisible);
+    $("scenarioHint").classList.toggle("show", !secondVisible);
+    $("chosenTermTitle").textContent = secondTitle;
+    $("chosenTermLabel").textContent =
+      "תקופה חדשה = " + secondYears + " שנים";
+    $("chosenPay").textContent = fmt(secondPay);
+    $("chosenMonthlySave").textContent = fmt(secondMonthlySave);
+    $("chosenTotalSave").textContent = fmt(secondTotalSave);
+    $("scenarioSame").classList.toggle("best",
+      sameIsBestTotal && sameTotalSave > 0);
+    $("scenarioChosen").classList.toggle("best",
+      secondVisible && !sameIsBestTotal && secondTotalSave > 0);
+    /* Exactly one card carries "החיסכון הכולל הגבוה יותר" — the one with
+       the higher net total saving. The other card instead carries
+       "ההחזר החודשי הנמוך יותר" when its monthly payment is lower. */
+    var setBadge = function(el, text, alt){
+      el.textContent = text;
+      el.classList.toggle("show", text !== "");
+      el.classList.toggle("alt", !!alt);
+    };
+    if(!secondVisible){
+      setBadge($("sameBadge"), "", false);
+      setBadge($("chosenBadge"), "", false);
+    } else if(sameIsBestTotal){
+      setBadge($("sameBadge"), "החיסכון הכולל הגבוה יותר ✓", false);
+      setBadge($("chosenBadge"),
+        secondPay < samePay ? "ההחזר החודשי הנמוך יותר ✓" : "", true);
+    } else {
+      setBadge($("chosenBadge"), "החיסכון הכולל הגבוה יותר ✓", false);
+      setBadge($("sameBadge"),
+        samePay < secondPay ? "ההחזר החודשי הנמוך יותר ✓" : "", true);
+    }
+
     var verdict = $("verdict"), icon = $("verdictIcon"),
         title = $("verdictTitle"), sub = $("verdictSub");
+    /* The recommendation follows the better of the two scenarios:
+       "לא משתלם" only when neither scenario saves money in total,
+       after costs. */
     verdict.className = "verdict";
-    if(totalSave >= 30000 && monthlySave >= 300){
-      verdict.classList.add("good"); icon.textContent = "✓";
-      title.textContent = "יש פוטנציאל חיסכון משמעותי";
-      sub.textContent = "שווה לבדוק תנאים אמיתיים מול הבנקים — הפער גדול מספיק כדי להצדיק את המאמץ.";
-    } else if(totalSave > 0 && monthlySave > 0){
-      verdict.classList.add("mid"); icon.textContent = "!";
-      title.textContent = "חיסכון אפשרי, אבל לא גדול";
-      sub.textContent = "הכדאיות תלויה בעמלת הפירעון ובריבית שתקבלו בפועל. בדיקה מקצועית תכריע.";
+    if(bestTotalSave > 0){
+      var strong = bestTotalSave >= 30000;
+      verdict.classList.add(strong ? "good" : "mid");
+      icon.textContent = strong ? "✓" : "!";
+      title.textContent = "יש פוטנציאל חיסכון";
+      if(secondVisible && sameTotalSave > 0 && secondTotalSave > 0){
+        sub.textContent = "שני התרחישים חוסכים בסך הכל אחרי עלויות. החיסכון הכולל הגבוה יותר: " +
+          fmt(bestTotalSave) + ". שווה לבדוק תנאים אמיתיים מול הבנקים.";
+      } else if(sameTotalSave > 0){
+        sub.textContent = "בתרחיש אותה תקופה אפשר לחסוך " + fmt(sameTotalSave) +
+          " בסך הכל אחרי עלויות" +
+          (secondVisible
+            ? ", גם אם התרחיש השני לא חוסך בסך הכל."
+            : ". שווה לבדוק תנאים אמיתיים מול הבנקים.");
+      } else {
+        sub.textContent = "בתרחיש " + secondTitle + " אפשר לחסוך " +
+          fmt(secondTotalSave) + " בסך הכל אחרי עלויות.";
+      }
     } else {
       verdict.classList.add("bad"); icon.textContent = "✕";
-      title.textContent = "בתרחיש הזה המיחזור לא משתלם";
-      sub.textContent = "נסו ריבית חדשה נמוכה יותר או תקופה קצרה יותר — או המתינו לשינוי בתנאי השוק.";
+      title.textContent = "המיחזור לא משתלם בתרחישים האלה";
+      sub.textContent = secondVisible
+        ? "אף אחד מהתרחישים לא חוסך בסך הכל אחרי עלויות. נסו ריבית חדשה נמוכה יותר — או המתינו לשינוי בתנאי השוק."
+        : "המיחזור לא חוסך בסך הכל אחרי עלויות בתקופה שנותרה. נסו ריבית חדשה נמוכה יותר, או שנו את התקופה החדשה.";
     }
 
     /* Keep an already-generated summary in sync with the calculator, so a
@@ -684,22 +875,24 @@
       compute();
     });
   });
-  /* Initial paint: field, slider and label all come from state. */
-  fields.forEach(function(f){ setValue(f, state[f.key], "init"); });
+  /* Initial paint from state, then repaint after any browser form-value
+     restoration (reload / bfcache) so restored DOM values can never
+     disagree with the state the calculation reads. */
+  syncAllFromState();
+  window.addEventListener("pageshow", syncAllFromState);
+  window.addEventListener("load", syncAllFromState);
 
   /* ---------- quiz ---------- */
   var questions = [
     {key:"when", title:"מתי לקחתם את המשכנתא הנוכחית?",
      options:["לפני 2022","בין 2022 ל־2023","ב־2024 או מאוחר יותר","לא זוכר/ת במדויק"]},
-    {key:"income", title:"מהי הכנסת משק הבית נטו בחודש?",
-     options:["עד ₪15,000","₪15,000–25,000","₪25,000–40,000","מעל ₪40,000"]},
     {key:"change", title:"האם חל שינוי במצבכם מאז לקיחת המשכנתא?",
      options:["ההכנסה עלתה","סגרנו חובות / הלוואות","שווי הנכס עלה משמעותית","אין שינוי מהותי"]},
     {key:"sell", title:"מתכננים למכור את הדירה בשנתיים הקרובות?",
      options:["לא, נשארים לטווח ארוך","אולי, עדיין לא בטוח","כן, מתכננים למכור"]}
   ];
   var answers = {};
-  var step = 0; /* 0..3 questions, 4 = contact */
+  var step = 0; /* 0..2 questions, 3 = contact */
   var totalSteps = questions.length + 1;
   var consentOn = false;
 
@@ -761,22 +954,35 @@
       err.className = "err"; err.id = "leadErr";
       body.appendChild(err);
 
-      var consent = document.createElement("button");
-      consent.type = "button";
-      consent.className = "consent" + (consentOn ? " on" : "");
-      consent.setAttribute("aria-pressed", consentOn ? "true" : "false");
-      consent.innerHTML = '<span class="box">' + (consentOn ? "✓" : "") + '</span><span>אני מאשר/ת להעביר את פרטיי ואת תוצאות הבדיקה ליועץ משכנתאות לצורך בדיקת כדאיות מיחזור, ולקבל ממנו פנייה בנושא.</span>';
-      consent.addEventListener("click", function(){
-        consentOn = !consentOn;
-        answers.name = name.value; answers.phone = phone.value; answers.city = city.value;
-        renderQuiz();
-      });
-      body.appendChild(consent);
-
       var submit = document.createElement("button");
       submit.type = "button";
       submit.className = "cta-btn";
       submit.textContent = "הכנת סיכום הבדיקה";
+      /* Disabled until consent is ticked (consent starts unticked). */
+      submit.disabled = !consentOn;
+
+      var consent = document.createElement("button");
+      consent.type = "button";
+      consent.id = "consentBtn";
+      consent.className = "consent" + (consentOn ? " on" : "");
+      consent.setAttribute("aria-pressed", consentOn ? "true" : "false");
+      function paintConsent(){
+        consent.className = "consent" + (consentOn ? " on" : "");
+        consent.setAttribute("aria-pressed", consentOn ? "true" : "false");
+        consent.innerHTML = '<span class="box">' + (consentOn ? "✓" : "") + '</span><span>אני מאשר/ת להעביר את פרטיי ואת תוצאות הבדיקה ליועץ משכנתאות אחד לצורך בדיקת כדאיות מיחזור, ולקבל ממנו שיחה אחת בנושא.</span>';
+        submit.disabled = !consentOn;
+      }
+      paintConsent();
+      consent.addEventListener("click", function(){
+        consentOn = !consentOn;
+        paintConsent();
+      });
+      body.appendChild(consent);
+
+      var privacyP = document.createElement("p");
+      privacyP.className = "privacy-link";
+      privacyP.innerHTML = 'לפני שמסמנים, כדאי לקרוא את <a href="#privacy">מדיניות פרטיות</a>.';
+      body.appendChild(privacyP);
       submit.addEventListener("click", function(){
         answers.name = name.value.trim();
         answers.phone = phone.value.trim();
@@ -803,9 +1009,9 @@
 
   function leadScore(){
     var score = 0;
-    if(calc.totalSave >= 50000) score += 3;
-    else if(calc.totalSave >= 20000) score += 2;
-    else if(calc.totalSave > 0) score += 1;
+    if(calc.bestTotalSave >= 50000) score += 3;
+    else if(calc.bestTotalSave >= 20000) score += 2;
+    else if(calc.bestTotalSave > 0) score += 1;
     if(calc.balance >= 700000) score += 2;
     else if(calc.balance >= 400000) score += 1;
     if(answers.when === "לפני 2022" || answers.when === "בין 2022 ל־2023") score += 1;
@@ -826,13 +1032,21 @@
       "יתרת משכנתא: " + fmt(calc.balance),
       "ריבית נוכחית: " + calc.curRate + "% | שנים שנותרו: " + calc.years,
       "החזר חודשי היום: " + fmt(calc.oldPay),
-      "תרחיש מיחזור: ריבית " + calc.newRate + "% ל־" + calc.newYears + " שנים, החזר " + fmt(calc.newPay),
-      "חיסכון חודשי משוער: " + fmt(calc.monthlySave),
-      "חיסכון כולל נטו משוער: " + fmt(calc.totalSave) +
+      "ריבית חדשה משוערת: " + calc.newRate + "% (הערכה בלבד)",
+      "תרחיש אותה תקופה (" + calc.years + " שנים): החזר " + fmt(calc.samePay) +
+        ", חיסכון חודשי " + fmt(calc.sameMonthlySave) +
+        ", חיסכון כולל נטו " + fmt(calc.sameTotalSave),
+      /* The lead summary mirrors the two scenario cards as displayed:
+         the second line appears only when the second card is shown. */
+      calc.secondVisible ?
+        "תרחיש " + calc.secondTitle + " (" + calc.secondYears + " שנים): החזר " +
+        fmt(calc.secondPay) +
+        ", חיסכון חודשי " + fmt(calc.secondMonthlySave) +
+        ", חיסכון כולל נטו " + fmt(calc.secondTotalSave) : null,
+      "חיסכון כולל נטו בתרחיש הטוב: " + fmt(calc.bestTotalSave) +
         (calc.breakeven ? " (נקודת איזון: " + calc.breakeven + " חודשים)" : ""),
       "",
       "מתי נלקחה המשכנתא: " + (answers.when || "—"),
-      "הכנסת משק בית נטו: " + (answers.income || "—"),
       "שינוי במצב: " + (answers.change || "—"),
       "תוכנית מכירה: " + (answers.sell || "—"),
       "דירוג פוטנציאל: " + leadScore(),
@@ -888,7 +1102,7 @@
       "יתרת משכנתא": fmt(calc.balance),
       "ריבית נוכחית": calc.curRate + "%",
       "חיסכון חודשי משוער": fmt(calc.monthlySave),
-      "חיסכון כולל נטו משוער": fmt(calc.totalSave),
+      "חיסכון כולל נטו משוער (תרחיש טוב)": fmt(calc.bestTotalSave),
       "דירוג פוטנציאל": leadScore(),
       "סיכום מלא": text
     }, $("leadStatus"), this, "הפנייה נשלחה ✓");
